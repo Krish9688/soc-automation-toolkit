@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 850" role="img" aria-labelledby="title desc">
+  <title id="title">Key n8n nodes and configuration highlights</title>
+  <desc id="desc">Six cards show the verified settings and logic of schedule, Wazuh scroll, package grouping, finding ledger upsert, primary timeline event, and evidence decision</desc>
+  <rect width="1200" height="850" rx="28" fill="#f6f1e7"/>
+  <g font-family="Arial,Helvetica,sans-serif">
+    <text x="55" y="65" fill="#14532d" font-size="33" font-weight="700">Inside the key nodes</text>
+    <text x="55" y="98" fill="#1b6b4a" font-size="17">Configuration highlights verified from the sanitized workflow JSON; no credential values shown.</text>
+    <g fill="#ffffff" stroke="#1b6b4a" stroke-width="2">
+      <rect x="45" y="130" width="535" height="195" rx="18"/><rect x="620" y="130" width="535" height="195" rx="18"/>
+      <rect x="45" y="350" width="535" height="195" rx="18"/><rect x="620" y="350" width="535" height="195" rx="18"/>
+      <rect x="45" y="570" width="535" height="195" rx="18"/><rect x="620" y="570" width="535" height="195" rx="18"/>
+    </g>
+    <g fill="#14532d" font-size="23" font-weight="700">
+      <text x="70" y="172">Schedule Trigger</text><text x="645" y="172">Open Scroll</text>
+      <text x="70" y="392">Group By Package</text><text x="645" y="392">Append Finding Ledger Row</text>
+      <text x="70" y="612">Prepare Case Primary Event</text><text x="645" y="612">Decide Evidence Post</text>
+    </g>
+    <g fill="#1b6b4a" font-size="17">
+      <text x="70" y="210">Node: scheduleTrigger · typeVersion 1.2</text>
+      <text x="70" y="238">Rule: every 30 minutes</text>
+      <text x="70" y="266">Next: Config → Wazuh login → Indexer path</text>
+      <text x="645" y="210">HTTP POST · Indexer search + 5-minute scroll</text>
+      <text x="645" y="238">Auth: n8n Basic Auth · timeout: 30 seconds</text>
+      <text x="645" y="266">TLS exception: allowUnauthorizedCerts = true</text>
+      <text x="70" y="430">Current rows: package_name, not _no_current_findings</text>
+      <text x="70" y="458">Also include registered packages with zero current rows</text>
+      <text x="70" y="486">Sort package names → Loop Packages</text>
+      <text x="645" y="430">Google Sheets: appendOrUpdate</text>
+      <text x="645" y="458">Single matching column: finding_key</text>
+      <text x="645" y="486">Identity: case_id::host::cve</text>
+      <text x="70" y="650">Collect case-scoped findings + numeric asset IDs</text>
+      <text x="70" y="678">Deduplicate IOC IDs; fail if more than ten</text>
+      <text x="70" y="706">Registry lookup by case_id; reject duplicates</text>
+      <text x="645" y="650">Read IRIS evidence list; require complete shape</text>
+      <text x="645" y="678">Match owned snapshot key / legacy file hash</text>
+      <text x="645" y="706">Post only when no matching evidence exists</text>
+    </g>
+    <text x="55" y="810" fill="#14532d" font-size="15">Security review: 22 HTTP nodes have the TLS-verification exception enabled in the saved template.</text>
+  </g>
+</svg>

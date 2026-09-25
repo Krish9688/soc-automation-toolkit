@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1230" role="img" aria-labelledby="title desc">
+  <title id="title">Vulnerability management workflow overview</title>
+  <desc id="desc">Eight logical stages from schedule and Wazuh retrieval through package, asset, finding, IOC, timeline, evidence, and final synchronization</desc>
+  <rect width="1100" height="1230" rx="28" fill="#f6f1e7"/>
+  <g font-family="Arial,Helvetica,sans-serif">
+    <text x="70" y="70" fill="#14532d" font-size="34" font-weight="700">Workflow overview</text>
+    <text x="70" y="106" fill="#1b6b4a" font-size="18">Logical map of the persisted 94-node release candidate · not a raw n8n screenshot</text>
+    <path d="M105 170V1080" fill="none" stroke="#1b6b4a" stroke-width="5" stroke-linecap="round"/>
+    <g fill="#14532d" stroke="#f6f1e7" stroke-width="5">
+      <circle cx="105" cy="190" r="28"/><circle cx="105" cy="320" r="28"/><circle cx="105" cy="450" r="28"/><circle cx="105" cy="580" r="28"/>
+      <circle cx="105" cy="710" r="28"/><circle cx="105" cy="840" r="28"/><circle cx="105" cy="970" r="28"/><circle cx="105" cy="1100" r="28"/>
+    </g>
+    <g fill="#ffffff" font-size="20" font-weight="700" text-anchor="middle">
+      <text x="105" y="197">1</text><text x="105" y="327">2</text><text x="105" y="457">3</text><text x="105" y="587">4</text>
+      <text x="105" y="717">5</text><text x="105" y="847">6</text><text x="105" y="977">7</text><text x="105" y="1107">8</text>
+    </g>
+    <g fill="#ffffff" stroke="#1b6b4a" stroke-width="2">
+      <rect x="155" y="145" width="865" height="90" rx="16"/><rect x="155" y="275" width="865" height="90" rx="16"/>
+      <rect x="155" y="405" width="865" height="90" rx="16"/><rect x="155" y="535" width="865" height="90" rx="16"/>
+      <rect x="155" y="665" width="865" height="90" rx="16"/><rect x="155" y="795" width="865" height="90" rx="16"/>
+      <rect x="155" y="925" width="865" height="90" rx="16"/><rect x="155" y="1055" width="865" height="90" rx="16"/>
+    </g>
+    <g fill="#14532d" font-size="22" font-weight="700">
+      <text x="185" y="179">Schedule + configuration</text><text x="185" y="309">Retrieve Wazuh vulnerability data</text>
+      <text x="185" y="439">Normalize + group by package</text><text x="185" y="569">Resolve case + synchronize assets</text>
+      <text x="185" y="699">Reconcile findings + selected CVE IOCs</text><text x="185" y="829">Update overview + lifecycle timeline</text>
+      <text x="185" y="959">Update summary, evidence + registries</text><text x="185" y="1089">Complete package loop</text>
+    </g>
+    <g fill="#1b6b4a" font-size="17">
+      <text x="185" y="210">30-minute trigger → Config; Manager login exists but its JWT is not used by retrieval.</text>
+      <text x="185" y="340">Indexer Basic Auth → scroll batches → close scroll → flatten results.</text>
+      <text x="185" y="470">Current Critical/High findings + registered packages, sorted into one package at a time.</text>
+      <text x="185" y="600">Case Registry / IRIS case → case-scoped asset lookup → guarded asset loop.</text>
+      <text x="185" y="730">finding_key = case_id::host::cve; reuse/create selected IOCs, maximum ten per case.</text>
+      <text x="185" y="860">One case-level primary overview event; separate lifecycle events when warranted.</text>
+      <text x="185" y="990">Workflow-owned note/evidence and five Google Sheets tabs; verify durable readback.</text>
+      <text x="185" y="1120">Loop Packages done output → All Packages Synced; zero-item branches still need inspection.</text>
+    </g>
+    <text x="70" y="1195" fill="#14532d" font-size="15">Status: TEST import and bounded production canary pending · do not execute an unbounded production run.</text>
+  </g>
+</svg>
