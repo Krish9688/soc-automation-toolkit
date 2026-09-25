@@ -1,43 +1,92 @@
+<p align="center"><img src="assets/logo.svg" alt="Vulnerability Flow shield and connected-node logo" width="560"></p>
+
 # Wazuh → n8n → DFIR-IRIS vulnerability management
 
-Release candidate `0.1.0-rc.1` (proposed; not published). This repository package is an importable **template**, not a configured deployment. The saved source workflow was inactive at internal version `f543814a-7320-4c8a-8e2b-957f6a42a3a2` on 2026-09-25. Its production canary had **not** run, and this template has not been imported or executed as a release package.
+<p align="center">
+  <img src="https://img.shields.io/badge/release-0.1.0--rc.1-14532d" alt="Release candidate 0.1.0-rc.1">
+  <img src="https://img.shields.io/badge/status-TEST%20import%20pending-1b6b4a" alt="TEST import pending">
+  <img src="https://img.shields.io/badge/workflow-94%20nodes-14532d" alt="Workflow has 94 nodes">
+  <img src="https://img.shields.io/badge/license-not%20chosen-1b6b4a" alt="License not chosen">
+</p>
 
-## What it does
+> **Release candidate, not production validated.** Local structural and syntax checks passed. Isolated TEST import and a bounded production canary remain pending. Do not activate the imported schedule or aim a test at production systems.
 
-The scheduled workflow reads Wazuh vulnerability information, groups findings by package, and synchronizes cases, assets, selected CVE IOCs, timeline events, summary/evidence, and Google Sheets registries in DFIR-IRIS. It uses Wazuh Indexer Basic Auth for vulnerability retrieval; the Manager login is present but its JWT is not used by the downstream vulnerability scroll path. Do not assume a Wazuh `Solved` alert proves a successful patch: the workflow labels that state “Wazuh-reported resolved.”
+This project packages an n8n workflow that turns Wazuh vulnerability observations into package-scoped DFIR-IRIS cases and maintains Google Sheets registries for cases, assets, findings, CVE selection, and timeline identity. The published JSON is a **sanitized template**, not a configured deployment.
 
-`workflows/vulnerability-management.template.json` contains the 94-node saved graph and its 110 connections. It intentionally excludes live destinations, credential IDs, instance metadata, pinned/execution data, backups, and operational evidence. The template retains the workflow's behavior but requires configuration before any safe execution.
+## At a glance
 
-## Prerequisites and versions
+![Architecture: Wazuh, n8n, DFIR-IRIS and five Google Sheets registries](assets/architecture.svg)
 
-- n8n, Google Sheets OAuth credential, Wazuh Manager and Indexer access, and DFIR-IRIS API access.
-- Observed in the original environment in September 2026: n8n `2.39.6`, DFIR-IRIS `2.4.29`, Wazuh Manager API `4.14.7 rc1`, and Indexer OpenSearch-compatibility version `7.10.2`. These are historical observations, not a current compatibility guarantee. Verify your installed versions and supported APIs before deployment.
-- Prepare a dedicated spreadsheet with the five tabs and exact headers in [the registry schema](docs/google-sheets-schema.md). Do not point a test import at production registries.
+The current graph retrieves vulnerability records from the **Wazuh Indexer using Basic Auth**. A Wazuh Manager login node exists, but its JWT is not used by the downstream vulnerability scroll. n8n stores credentials for Wazuh, DFIR-IRIS, and Google Sheets; no credential values belong in the export. See [architecture and lifecycle](docs/architecture.md).
 
-## Import and configure
+## What the workflow does
 
-1. Import the JSON template into a **new, inactive** n8n workflow. Keep the schedule disabled while configuring and testing.
-2. In `Config`, replace every placeholder URL/index/ID with values from your own environment. `0` numeric IDs are placeholders, not valid defaults. Use the installed DFIR-IRIS catalogs to select the appropriate customer, asset type, TLP, assignee, event category, and classification IDs.
-3. Replace `REPLACE_WITH_GOOGLE_SHEET_ID` in all Google Sheets nodes. Review tab names and mappings against your dedicated spreadsheet.
-4. Bind each `REPLACE_WITH_*_CREDENTIAL` reference to your n8n-managed Wazuh Basic Auth, DFIR-IRIS Bearer Auth, or Google Sheets OAuth credential. Never paste secrets into workflow parameters or this repository.
-5. Review the schedule, endpoint TLS settings, pagination, API response shapes, and every write-capable node for your environment. Do not enable broad certificate-verification exceptions.
+1. Schedule → configuration → Wazuh Indexer scroll → normalize Critical/High findings.
+2. Group by package, including registered packages with no current Critical/High finding; process packages serially.
+3. Resolve or create an IRIS case, synchronize case-scoped assets, and reconcile findings by `case_id::host::cve`.
+4. Reuse or create selected CVE IOCs (up to ten per case), update the **case-level** primary overview event, and write separate lifecycle events when warranted.
+5. Refresh the workflow-owned summary/evidence and five Sheet registries, then reach `All Packages Synced`.
 
-`.env.example` lists configuration categories for deployment planning; the workflow does not automatically read those environment variables. Configuration currently resides in its `Config` and Google Sheets nodes plus n8n credentials.
+Exact all-severity and Wazuh alert queries help assess missing tracked findings. Disappearance from a Critical/High subset is **not** remediation proof. Wazuh `Solved` is labelled *Wazuh-reported resolved*, not verified patch success. The normal package loop is unbounded without a temporary canary guard.
 
-## Safe testing and deployment
+## Versions and compatibility
 
-Use an isolated workflow and TEST-only Sheet/IRIS resources first. Verify empty registry initialization, new/unchanged/remediated findings, cross-host CVE deduplication, IOC reuse, asset case-scoping, event identity, repeated identical execution, and final `All Packages Synced` execution by reading back durable state. A successful n8n execution status alone is insufficient.
+| Component | Version / interface | Evidence status |
+| --- | --- | --- |
+| Project package | `0.1.0-rc.1` | Proposed release candidate; no GitHub Release published |
+| Workflow export | 94 nodes, 110 connections, 37 Code nodes; no top-level schema version | Verified in sanitized JSON |
+| n8n | `2.39.6` | Observed in original environment; not a declared minimum |
+| n8n Code node / JavaScript | Code node `typeVersion: 2`; server JavaScript runtime version unknown | Verified node schema; runtime requires verification |
+| Wazuh Manager and API | `4.14.7` | Confirmed; no RC-build claim |
+| Wazuh Indexer / OpenSearch compatibility | `7.10.2` | Observed from Indexer `GET /`; not Wazuh product version |
+| DFIR-IRIS | `2.4.29` | Observed in installed UI; endpoint support is version-specific |
+| Google Sheets n8n node | `typeVersion: 4.5` | Verified in export; Google Sheets API/server version unknown |
+| Node.js for local validation | `22.23.3` | Observed on preparation host; n8n server Node.js version unknown |
+| Local preparation OS | macOS `27.0` | Observed on preparation host; server OS unknown |
 
-The normal package loop is **unbounded**. Before any production run, reconcile an exact canary package and its case/asset/finding/IOC IDs, snapshot all potentially changed durable records, install and verify a fail-closed pre-loop scope guard, then test only that bounded package. Remove the temporary guard after a clean canary and require separate approval before activation. Preserve a complete pre-change workflow and sheet snapshot; never auto-delete DFIR-IRIS objects on rollback.
+These are observations of one installation, **not** general compatibility guarantees. Verify your installed APIs and node versions before use.
 
-## Limitations and troubleshooting
+## Repository contents
 
-- The source production draft is inactive and has not passed its production canary. No release-package import or live-system execution is claimed.
-- Medium/Low vulnerabilities are used in exact confirmation, not automatically added to the primary Critical/High ingestion scope. Disappearance from a severity-filtered search is not remediation proof.
-- If execution stops early with “Success,” inspect each branch's item counts and the final synchronization node; zero-item outputs can silently end a branch.
-- If IRIS reads return non-2xx, non-JSON, or incomplete responses, stop before downstream writes; validate credentials, permissions, and endpoint compatibility.
-- If a Sheets upsert changes the wrong host row, stop and inspect `finding_key` identity and the physical sheet before rerunning.
+| Path | Purpose |
+| --- | --- |
+| [`workflows/vulnerability-management.template.json`](workflows/vulnerability-management.template.json) | Sanitized inactive-workflow template |
+| [`docs/architecture.md`](docs/architecture.md) | Actual data flow and design boundaries |
+| [`docs/configuration.md`](docs/configuration.md) | Credentials, Sheet setup, and import steps |
+| [`docs/google-sheets-schema.md`](docs/google-sheets-schema.md) | Exact empty-registry headers |
+| [`docs/testing.md`](docs/testing.md) | Isolated checks and canary gate |
+| [`SECURITY.md`](SECURITY.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md) | Safe reporting and contribution expectations |
 
-## Security and upgrades
+## Install and configure
 
-The template contains no live credential values. Do not publish exports with execution data, pinned data, real spreadsheet IDs, internal URLs, customer/host records, or operational backups. `.gitignore` is defense in depth; scan every commit and existing repository history before publishing. Review upstream n8n/IRIS/Wazuh release notes and retest in isolation before upgrading; never overwrite an active workflow in place.
+1. Create a **dedicated TEST spreadsheet** using [the exact headers](docs/google-sheets-schema.md) and dedicated TEST IRIS resources.
+2. Import the [workflow template](workflows/vulnerability-management.template.json) into a **new, inactive** n8n workflow. Do not enable its schedule.
+3. Replace `Config` placeholders, Google Sheets document IDs, and placeholder credential references. `0` numeric IRIS IDs are placeholders, not functional defaults.
+4. Review endpoints, tab mappings, pagination, and TLS settings against your installed services. Do not disable certificate verification broadly.
+5. Follow the [configuration guide](docs/configuration.md) and [isolated test plan](docs/testing.md) before production consideration.
+
+`.env.example` lists configuration categories only; the workflow does **not** read those variables automatically. Secrets belong in n8n credentials, never in workflow JSON or GitHub.
+
+## Security and release gates
+
+- Do not upload production exports, execution data, customer records, internal URLs/IPs, tokens, or Sheet IDs. See [security reporting](SECURITY.md).
+- n8n “Success” can hide a zero-item branch. Verify physical Sheet rows, IRIS objects, and the final node after each test.
+- A production canary needs an approved package scope, fresh durable-state snapshot, and a fail-closed guard **before** the package loop. Do not run the normal unbounded workflow as a canary.
+- The source draft was inactive. This package has not passed an isolated import or bounded canary. **It is not stable or production validated.**
+
+## Troubleshooting
+
+| Symptom | First check |
+| --- | --- |
+| n8n reports “Success” but stops early | Branch item counts, empty Google Sheets reads, loop completion, and `All Packages Synced` |
+| IRIS request returns non-2xx or non-JSON | Installed endpoint, credential permissions, and response completeness; stop before writes |
+| Finding updates the wrong host | Physical `Finding_Ledger` rows and unique `finding_key`; do not rerun until reconciled |
+| Asset or IOC appears in the wrong case | Case-scoped ID lookup and registry state; stop on foreign-case association |
+
+## Contribute and report problems
+
+Use the [contribution guide](CONTRIBUTING.md) for PRs and [issue templates](.github/ISSUE_TEMPLATE) for non-sensitive reports. For vulnerabilities, follow [SECURITY.md](SECURITY.md); never post secrets or infrastructure details in public issues.
+
+## License and roadmap
+
+No license has been chosen yet; public visibility alone does not grant reuse rights. License selection, isolated TEST import, bounded production canary, and any stable release remain separate decisions. No release tag or stable GitHub Release is published.
