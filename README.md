@@ -29,6 +29,10 @@ The current graph retrieves vulnerability records from the **Wazuh Indexer using
 
 Exact all-severity and Wazuh alert queries help assess missing tracked findings. Disappearance from a Critical/High subset is **not** remediation proof. Wazuh `Solved` is labelled *Wazuh-reported resolved*, not verified patch success. The normal package loop is unbounded without a temporary canary guard.
 
+![Eight-stage logical workflow map](assets/workflow-overview.svg)
+
+See the [visual guide and key-node settings cards](docs/workflow-visual-guide.md) for branch structure, verified settings, and the limits of what the screenshots show.
+
 ## Versions and compatibility
 
 | Component | Version / interface | Evidence status |
@@ -52,6 +56,7 @@ These are observations of one installation, **not** general compatibility guaran
 | --- | --- |
 | [`workflows/vulnerability-management.template.json`](workflows/vulnerability-management.template.json) | Sanitized inactive-workflow template |
 | [`docs/architecture.md`](docs/architecture.md) | Actual data flow and design boundaries |
+| [`docs/workflow-visual-guide.md`](docs/workflow-visual-guide.md) | Workflow and node-setting diagrams, with evidence limits |
 | [`docs/configuration.md`](docs/configuration.md) | Credentials, Sheet setup, and import steps |
 | [`docs/google-sheets-schema.md`](docs/google-sheets-schema.md) | Exact empty-registry headers |
 | [`docs/testing.md`](docs/testing.md) | Isolated checks and canary gate |
@@ -72,6 +77,7 @@ These are observations of one installation, **not** general compatibility guaran
 - Do not upload production exports, execution data, customer records, internal URLs/IPs, tokens, or Sheet IDs. See [security reporting](SECURITY.md).
 - n8n “Success” can hide a zero-item branch. Verify physical Sheet rows, IRIS objects, and the final node after each test.
 - A production canary needs an approved package scope, fresh durable-state snapshot, and a fail-closed guard **before** the package loop. Do not run the normal unbounded workflow as a canary.
+- **TLS review required:** the saved template has `allowUnauthorizedCerts: true` on 22 HTTP nodes. This bypasses certificate verification; review and correct trust settings in an isolated TEST clone before execution. This documentation PR does not change those nodes.
 - The source draft was inactive. This package has not passed an isolated import or bounded canary. **It is not stable or production validated.**
 
 ## Troubleshooting

@@ -12,5 +12,6 @@ Never put credentials, API keys, tokens, authorization headers, internal URLs, p
 
 - Keep production credentials in n8n's credential store, not node parameters, GitHub Actions, examples, or `.env.example`.
 - Verify all imported destinations against dedicated TEST resources before execution. An inactive import is the default.
+- The saved template has `allowUnauthorizedCerts: true` on 22 HTTP Request nodes. Review certificate trust and remove/narrow these exceptions in an isolated TEST clone before execution; the published visual-documentation changes do not alter workflow behavior.
 - Report incomplete Wazuh/IRIS responses and wrong-row Sheet writes as security-relevant correctness issues.
 - The repository does not operate a bug-bounty program or promise response times.

@@ -27,3 +27,5 @@ Never embed secrets or private destinations in workflow exports or issues. `.env
 ## Validate before execution
 
 Review all write-capable nodes and the reachable graph; prove every destination is TEST-only, then follow [isolated testing](testing.md). Keep TLS verification enabled unless a narrowly scoped exception is separately reviewed. A partial API response is not a complete inventory.
+
+**Current-template exception:** the saved JSON already has `allowUnauthorizedCerts: true` on 22 HTTP Request nodes. Review each affected endpoint and its certificate chain in TEST; do not treat this inherited setting as a recommended default or silently carry it into a new environment.
