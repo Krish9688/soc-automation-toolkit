@@ -1,0 +1,20 @@
+name: Feature request
+description: Suggest a scoped improvement
+title: "feature: "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not post credentials, internal URLs/IPs, customer information, or sensitive logs."
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and desired behavior
+      description: Explain the current gap and the smallest useful outcome
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Compatibility and security constraints
+      description: Which systems, versions, or existing behaviors must be preserved?

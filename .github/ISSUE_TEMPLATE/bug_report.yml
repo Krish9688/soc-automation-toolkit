@@ -1,0 +1,30 @@
+name: Bug report
+description: Report a reproducible, non-sensitive defect
+title: "bug: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not include credentials, API keys, tokens, internal URLs, private IP addresses, customer information, or sensitive logs. Redact evidence before posting."
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Project, n8n, Wazuh, and DFIR-IRIS versions (unknown is acceptable)
+      placeholder: "Project 0.1.0-rc.1; n8n …; Wazuh …; IRIS …"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction and expected behavior
+      description: Use synthetic names and safe, minimal data
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior and redacted error
+      description: State the first incorrect node and whether durable state changed
+    validations:
+      required: true
