@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+*.log
+*.key
+*.pem
+*.p12
+*.pfx
+.DS_Store
+node_modules/
+__pycache__/
+backups/
+archive/
+evidence/
+credentials/
+secrets/
