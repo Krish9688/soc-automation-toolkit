@@ -1,34 +1,34 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 490" role="img" aria-labelledby="title desc">
   <title id="title">Vulnerability management data flow</title>
   <desc id="desc">Wazuh Indexer feeds n8n, with a separate Manager login; n8n synchronizes DFIR-IRIS and five Google Sheets registries</desc>
-  <rect width="1000" height="490" rx="24" fill="#0f172a"/>
+  <rect width="1000" height="490" rx="24" fill="#f6f1e7"/>
   <g font-family="Arial,Helvetica,sans-serif" text-anchor="middle">
-    <text x="500" y="43" fill="#f8fafc" font-size="25" font-weight="700">Vulnerability management · current release-candidate graph</text>
-    <rect x="45" y="88" width="225" height="100" rx="16" fill="#16354b" stroke="#54d2c5" stroke-width="3"/>
-    <text x="157" y="129" fill="#f8fafc" font-size="21" font-weight="700">Wazuh Indexer</text>
-    <text x="157" y="159" fill="#b7d3df" font-size="15">vulnerability + alert search</text>
-    <rect x="45" y="234" width="225" height="92" rx="16" fill="#16354b" stroke="#64748b" stroke-width="2"/>
-    <text x="157" y="272" fill="#f8fafc" font-size="21" font-weight="700">Wazuh Manager</text>
-    <text x="157" y="300" fill="#b7d3df" font-size="14">login JWT unused for scroll</text>
-    <rect x="370" y="143" width="260" height="152" rx="18" fill="#1e3a4b" stroke="#fbbf24" stroke-width="3"/>
-    <text x="500" y="190" fill="#f8fafc" font-size="26" font-weight="700">n8n workflow</text>
-    <text x="500" y="220" fill="#b7d3df" font-size="16">normalize · package loop</text>
-    <text x="500" y="244" fill="#b7d3df" font-size="16">reconcile · synchronize</text>
-    <rect x="730" y="72" width="235" height="157" rx="16" fill="#16354b" stroke="#54d2c5" stroke-width="3"/>
-    <text x="848" y="111" fill="#f8fafc" font-size="22" font-weight="700">DFIR-IRIS</text>
-    <text x="848" y="143" fill="#b7d3df" font-size="16">cases · assets · IOCs</text>
-    <text x="848" y="169" fill="#b7d3df" font-size="16">events · notes · evidence</text>
-    <rect x="730" y="264" width="235" height="178" rx="16" fill="#16354b" stroke="#54d2c5" stroke-width="3"/>
-    <text x="848" y="302" fill="#f8fafc" font-size="22" font-weight="700">Google Sheets</text>
-    <text x="848" y="331" fill="#b7d3df" font-size="15">Case · Asset · Finding</text>
-    <text x="848" y="356" fill="#b7d3df" font-size="15">CVE Selection</text>
-    <text x="848" y="381" fill="#b7d3df" font-size="15">Timeline Registry</text>
+    <text x="500" y="43" fill="#14532d" font-size="25" font-weight="700">Vulnerability management · current release-candidate graph</text>
+    <rect x="45" y="88" width="225" height="100" rx="16" fill="#14532d" stroke="#1b6b4a" stroke-width="3"/>
+    <text x="157" y="129" fill="#ffffff" font-size="21" font-weight="700">Wazuh Indexer</text>
+    <text x="157" y="159" fill="#f6f1e7" font-size="15">vulnerability + alert search</text>
+    <rect x="45" y="234" width="225" height="92" rx="16" fill="#1b6b4a" stroke="#14532d" stroke-width="2"/>
+    <text x="157" y="272" fill="#ffffff" font-size="21" font-weight="700">Wazuh Manager</text>
+    <text x="157" y="300" fill="#f6f1e7" font-size="14">login JWT unused for scroll</text>
+    <rect x="370" y="143" width="260" height="152" rx="18" fill="#14532d" stroke="#1b6b4a" stroke-width="3"/>
+    <text x="500" y="190" fill="#ffffff" font-size="26" font-weight="700">n8n workflow</text>
+    <text x="500" y="220" fill="#f6f1e7" font-size="16">normalize · package loop</text>
+    <text x="500" y="244" fill="#f6f1e7" font-size="16">reconcile · synchronize</text>
+    <rect x="730" y="72" width="235" height="157" rx="16" fill="#14532d" stroke="#1b6b4a" stroke-width="3"/>
+    <text x="848" y="111" fill="#ffffff" font-size="22" font-weight="700">DFIR-IRIS</text>
+    <text x="848" y="143" fill="#f6f1e7" font-size="16">cases · assets · IOCs</text>
+    <text x="848" y="169" fill="#f6f1e7" font-size="16">events · notes · evidence</text>
+    <rect x="730" y="264" width="235" height="178" rx="16" fill="#14532d" stroke="#1b6b4a" stroke-width="3"/>
+    <text x="848" y="302" fill="#ffffff" font-size="22" font-weight="700">Google Sheets</text>
+    <text x="848" y="331" fill="#f6f1e7" font-size="15">Case · Asset · Finding</text>
+    <text x="848" y="356" fill="#f6f1e7" font-size="15">CVE Selection</text>
+    <text x="848" y="381" fill="#f6f1e7" font-size="15">Timeline Registry</text>
   </g>
-  <g stroke="#fbbf24" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke="#14532d" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
     <path d="M270 139h97"/><path d="m354 130 13 9-13 9"/>
     <path d="M630 191h99"/><path d="m717 182 12 9-12 9"/>
     <path d="M630 246h48v106h51"/><path d="m717 343 12 9-12 9"/>
   </g>
-  <text x="80" y="362" fill="#94a3b8" font-family="Arial,Helvetica,sans-serif" font-size="13">Credentials remain in n8n.</text>
-  <text x="80" y="384" fill="#94a3b8" font-family="Arial,Helvetica,sans-serif" font-size="13">No live URLs or IDs shown.</text>
+  <text x="80" y="362" fill="#14532d" font-family="Arial,Helvetica,sans-serif" font-size="13">Credentials remain in n8n.</text>
+  <text x="80" y="384" fill="#14532d" font-family="Arial,Helvetica,sans-serif" font-size="13">No live URLs or IDs shown.</text>
 </svg>

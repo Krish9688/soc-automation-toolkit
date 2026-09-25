@@ -3,10 +3,10 @@
 # Wazuh → n8n → DFIR-IRIS vulnerability management
 
 <p align="center">
-  <img src="https://img.shields.io/badge/release-0.1.0--rc.1-2b8a92" alt="Release candidate 0.1.0-rc.1">
-  <img src="https://img.shields.io/badge/status-TEST%20import%20pending-d97706" alt="TEST import pending">
-  <img src="https://img.shields.io/badge/workflow-94%20nodes-334155" alt="Workflow has 94 nodes">
-  <img src="https://img.shields.io/badge/license-not%20chosen-64748b" alt="License not chosen">
+  <img src="https://img.shields.io/badge/release-0.1.0--rc.1-14532d" alt="Release candidate 0.1.0-rc.1">
+  <img src="https://img.shields.io/badge/status-TEST%20import%20pending-1b6b4a" alt="TEST import pending">
+  <img src="https://img.shields.io/badge/workflow-94%20nodes-14532d" alt="Workflow has 94 nodes">
+  <img src="https://img.shields.io/badge/license-not%20chosen-1b6b4a" alt="License not chosen">
 </p>
 
 > **Release candidate, not production validated.** Local structural and syntax checks passed. Isolated TEST import and a bounded production canary remain pending. Do not activate the imported schedule or aim a test at production systems.
