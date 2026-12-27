@@ -18,12 +18,12 @@ jobs:
           node <<'NODE'
           const fs = require('node:fs');
           const path = require('node:path');
-          const w = JSON.parse(fs.readFileSync('workflows/vulnerability-management.template.json', 'utf8'));
+          const w = JSON.parse(fs.readFileSync('vulnerability-workflow/workflows/vulnerability-management.template.json', 'utf8'));
           const edges = Object.values(w.connections).flatMap(types => Object.values(types).flatMap(ports => ports.flatMap(links => links)));
           const code = w.nodes.filter(n => typeof n.parameters?.jsCode === 'string');
           if (w.nodes.length !== 94 || edges.length !== 110 || code.length !== 37) throw Error('Workflow structure changed');
           for (const n of code) new Function(n.parameters.jsCode);
-          const files = ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', ...fs.readdirSync('docs').map(n => 'docs/' + n)];
+          const files = fs.readdirSync('.', { recursive: true }).filter(n => n.endsWith('.md') && !n.startsWith('.git'));
           for (const file of files) {
             const text = fs.readFileSync(file, 'utf8');
             for (const match of text.matchAll(/\]\(([^)]+)\)/g)) {
@@ -31,10 +31,25 @@ jobs:
               if (target && !/^[a-z]+:\/\//i.test(target) && !fs.existsSync(path.resolve(path.dirname(file), target))) throw Error(`Broken link in ${file}: ${target}`);
             }
           }
-          for (const file of ['assets/logo.svg', 'assets/architecture.svg', 'assets/workflow-overview.svg', 'assets/key-node-settings.svg']) {
+          for (const file of ['vulnerability-workflow/assets/logo.svg', 'vulnerability-workflow/assets/architecture.svg', 'vulnerability-workflow/assets/workflow-overview.svg', 'vulnerability-workflow/assets/key-node-settings.svg']) {
             const svg = fs.readFileSync(file, 'utf8');
             if (!svg.startsWith('<svg') || !svg.endsWith('</svg>\n') || /<script|<foreignObject|(?:href|src)\s*=|data:|https?:\/\//i.test(svg.replace('xmlns="http://www.w3.org/2000/svg"', ''))) throw Error(`Unsafe SVG: ${file}`);
             for (const color of svg.match(/#[0-9a-fA-F]{6}/g) || []) if (!['#14532d', '#1b6b4a', '#f6f1e7', '#ffffff'].includes(color.toLowerCase())) throw Error(`Off-palette SVG: ${file}`);
           }
           console.log('94 nodes, 110 connections, 37 Code nodes; links and SVGs checked');
           NODE
+      - name: Check the shell and Python scripts, and run the browser policy tests
+        run: |
+          find . -name '*.sh' -print0 | xargs -0 -n1 bash -n
+          python3 -m compileall -q kpi-extractor
+          cd browser-policy-macos && python3 -m unittest tests/test_macos_policies.py
+      - name: Check the PowerShell syntax
+        shell: pwsh
+        run: |
+          $bad = 0
+          Get-ChildItem cis-hardening -Recurse -Filter *.ps1 | ForEach-Object {
+            $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$null, [ref]$errors)
+            foreach ($e in $errors) { Write-Host "$($_.Name): $e"; $bad++ }
+          }
+          exit $bad

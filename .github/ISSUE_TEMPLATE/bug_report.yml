@@ -10,8 +10,8 @@ body:
     id: versions
     attributes:
       label: Versions
-      description: Project, n8n, Wazuh, and DFIR-IRIS versions (unknown is acceptable)
-      placeholder: "Project 0.1.0-rc.1; n8n …; Wazuh …; IRIS …"
+      description: The project folder, and the versions of the tools and the system (unknown is acceptable)
+      placeholder: "vulnerability-workflow 0.1.0-rc.1; n8n …; Wazuh …; IRIS …"
     validations:
       required: true
   - type: textarea
