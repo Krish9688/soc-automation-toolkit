@@ -1,7 +1,12 @@
 # Contributing
 
-Thanks for helping improve the release candidate. Open a non-sensitive issue for design discussion, then fork or branch from the current PR/base and submit a focused pull request. Keep workflow behavior changes separate from presentation-only changes.
+Open an issue first if you want to discuss a change, then send a focused pull request.
 
-Before a PR: parse the workflow JSON; confirm node/connection/Code-node counts if changing its export; run the available local checks; validate new links and SVGs; scan the complete diff for secrets and private infrastructure. For runtime changes, use isolated TEST resources and provide durable-state readback plus an identical rerun. Do not claim production validation from local syntax checks.
+Before you send it:
 
-PRs should explain the change, evidence, risk, rollback, and whether TEST import or production canary status changed. Never include real credentials, private URLs/IPs, customer data, Sheet IDs, execution logs, or production exports. See [SECURITY.md](SECURITY.md) for private vulnerability reporting.
+- Run the checks in `.github/workflows/validate.yml`. They also run on every pull request.
+- Look through the whole diff for secrets, internal addresses and client data.
+- For the n8n workflow, use separate test resources and run it twice. Do not claim that it works in production because the syntax checks pass.
+- For scripts that change a system, keep the look-only mode as the default.
+
+See [SECURITY.md](SECURITY.md) for private reports.

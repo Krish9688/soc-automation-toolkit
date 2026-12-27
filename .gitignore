@@ -14,3 +14,7 @@ archive/
 evidence/
 credentials/
 secrets/
+.venv/
+*.xlsx
+*_kpi_numbers_*.txt
+regional_kpi_*.txt

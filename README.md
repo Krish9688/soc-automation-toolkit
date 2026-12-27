@@ -1,98 +1,87 @@
-<p align="center"><img src="assets/logo.svg" alt="Vulnerability Flow shield and connected-node logo" width="560"></p>
+<div align="center">
 
-# Wazuh → n8n → DFIR-IRIS vulnerability management
+# SOC automation toolkit
 
-<p align="center">
-  <img src="https://img.shields.io/badge/release-0.1.0--rc.1-14532d" alt="Release candidate 0.1.0-rc.1">
-  <img src="https://img.shields.io/badge/status-TEST%20import%20pending-1b6b4a" alt="TEST import pending">
-  <img src="https://img.shields.io/badge/workflow-94%20nodes-14532d" alt="Workflow has 94 nodes">
-  <img src="https://img.shields.io/badge/license-not%20chosen-1b6b4a" alt="License not chosen">
-</p>
+**Workflows and scripts from my work as a SOC analyst: Wazuh, DFIR-IRIS, n8n, Python, PowerShell and Bash.**
 
-> **Release candidate, not production validated.** Local structural and syntax checks passed. Isolated TEST import and a bounded production canary remain pending. Do not activate the imported schedule or aim a test at production systems.
+**[My website](https://krishpatel-soc.vercel.app)** &nbsp;·&nbsp; **[Case studies](https://krishpatel-soc.vercel.app/work)** &nbsp;·&nbsp; **[Resume](https://krishpatel-soc.vercel.app/Krish-Patel-Resume.pdf)** &nbsp;·&nbsp; **[LinkedIn](https://www.linkedin.com/in/krish-patel-b25ba51b8)**
 
-This project packages an n8n workflow that turns Wazuh vulnerability observations into package-scoped DFIR-IRIS cases and maintains Google Sheets registries for cases, assets, findings, CVE selection, and timeline identity. The published JSON is a **sanitized template**, not a configured deployment.
+</div>
 
-## At a glance
+This repository and [my website](https://krishpatel-soc.vercel.app) belong together. The code is here. The website explains each project step by step, with 3D scenes, in words that do not need a security background.
 
-![Architecture: Wazuh, n8n, DFIR-IRIS and five Google Sheets registries](assets/architecture.svg)
+## Projects
 
-The current graph retrieves vulnerability records from the **Wazuh Indexer using Basic Auth**. A Wazuh Manager login node exists, but its JWT is not used by the downstream vulnerability scroll. n8n stores credentials for Wazuh, DFIR-IRIS, and Google Sheets; no credential values belong in the export. See [architecture and lifecycle](docs/architecture.md).
+<table>
+<tr>
+<td width="42%" valign="middle">
+<a href="https://krishpatel-soc.vercel.app/work/vulnerability-cases"><picture><source media="(prefers-color-scheme: light)" srcset=".github/readme/thumb-vulnerability-cases-manga.webp"><img src=".github/readme/thumb-vulnerability-cases-green.webp" width="100%" alt=""></picture></a>
+</td>
+<td valign="middle">
+<b>Vulnerability workflow</b><br><br>
+Reads vulnerability findings from Wazuh, opens one DFIR-IRIS case for each vulnerable package, and keeps that case up to date.<br><br>
+<sub>Release candidate, not used in production.</sub><br><br>
+<code>n8n</code> <code>Wazuh</code> <code>DFIR-IRIS</code><br><br>
+<a href="vulnerability-workflow/"><b>Code</b></a> &nbsp;·&nbsp; <a href="https://krishpatel-soc.vercel.app/work/vulnerability-cases"><b>Case study</b></a>
+</td>
+</tr>
+<tr>
+<td width="42%" valign="middle">
+<a href="https://krishpatel-soc.vercel.app/work/kpi-extractor"><picture><source media="(prefers-color-scheme: light)" srcset=".github/readme/thumb-kpi-extractor-manga.webp"><img src=".github/readme/thumb-kpi-extractor-green.webp" width="100%" alt=""></picture></a>
+</td>
+<td valign="middle">
+<b>KPI extractor</b><br><br>
+Collects the monthly security numbers of one client from Wazuh, checks that no other client's data got in, and writes an Excel file and a text summary.<br><br>
+<code>Python</code> <code>Wazuh</code><br><br>
+<a href="kpi-extractor/"><b>Code</b></a> &nbsp;·&nbsp; <a href="https://krishpatel-soc.vercel.app/work/kpi-extractor"><b>Case study</b></a>
+</td>
+</tr>
+<tr>
+<td width="42%" valign="middle">
+<a href="https://krishpatel-soc.vercel.app/work/browser-policy"><picture><source media="(prefers-color-scheme: light)" srcset=".github/readme/thumb-browser-policy-manga.webp"><img src=".github/readme/thumb-browser-policy-green.webp" width="100%" alt=""></picture></a>
+</td>
+<td valign="middle">
+<b>Browser policy for macOS</b><br><br>
+Limits Google sign-in to the company's own accounts. It looks before it changes, checks every value it wrote, and can be undone.<br><br>
+<code>Bash</code> <code>macOS</code><br><br>
+<a href="browser-policy-macos/"><b>Code</b></a> &nbsp;·&nbsp; <a href="https://krishpatel-soc.vercel.app/work/browser-policy"><b>Case study</b></a>
+</td>
+</tr>
+<tr>
+<td width="42%" valign="middle">
+<a href="https://krishpatel-soc.vercel.app/work/cis-hardening"><picture><source media="(prefers-color-scheme: light)" srcset=".github/readme/thumb-cis-hardening-manga.webp"><img src=".github/readme/thumb-cis-hardening-green.webp" width="100%" alt=""></picture></a>
+</td>
+<td valign="middle">
+<b>CIS hardening</b><br><br>
+14 scripts that compare Windows, Linux and macOS with CIS benchmark settings. They check first, show what they would do, and hold back the risky changes.<br><br>
+<sub>Read through, not run on any system yet.</sub><br><br>
+<code>PowerShell</code> <code>Bash</code><br><br>
+<a href="cis-hardening/"><b>Code</b></a> &nbsp;·&nbsp; <a href="https://krishpatel-soc.vercel.app/work/cis-hardening"><b>Case study</b></a>
+</td>
+</tr>
+<tr>
+<td width="42%" valign="middle">
+<a href="https://krishpatel-soc.vercel.app/work/vpn-routes"><picture><source media="(prefers-color-scheme: light)" srcset=".github/readme/thumb-vpn-routes-manga.webp"><img src=".github/readme/thumb-vpn-routes-green.webp" width="100%" alt=""></picture></a>
+</td>
+<td valign="middle">
+<b>VPN routes</b><br><br>
+Sends only the listed work sites through a split-tunnel VPN. Everything else stays on the normal connection.<br><br>
+<code>Bash</code> <code>macOS</code><br><br>
+<a href="vpn-routes/"><b>Code</b></a> &nbsp;·&nbsp; <a href="https://krishpatel-soc.vercel.app/work/vpn-routes"><b>Case study</b></a>
+</td>
+</tr>
+</table>
 
-## What the workflow does
+## Before you run anything
 
-1. Schedule → configuration → Wazuh Indexer scroll → normalize Critical/High findings.
-2. Group by package, including registered packages with no current Critical/High finding; process packages serially.
-3. Resolve or create an IRIS case, synchronize case-scoped assets, and reconcile findings by `case_id::host::cve`.
-4. Reuse or create selected CVE IOCs (up to ten per case), update the **case-level** primary overview event, and write separate lifecycle events when warranted.
-5. Refresh the workflow-owned summary/evidence and five Sheet registries, then reach `All Packages Synced`.
+- These are cleaned copies. Every address, domain, group name and account is a placeholder. Put in your own.
+- Passwords are never stored in the code. The scripts read them from environment variables or ask for them.
+- Try everything on a test system first. Each folder has its own README with the steps and the limits.
 
-Exact all-severity and Wazuh alert queries help assess missing tracked findings. Disappearance from a Critical/High subset is **not** remediation proof. Wazuh `Solved` is labelled *Wazuh-reported resolved*, not verified patch success. The normal package loop is unbounded without a temporary canary guard.
+## Privacy
 
-![Eight-stage logical workflow map](assets/workflow-overview.svg)
+No client names, client data, internal addresses or credentials belong in this repository. If you find any, please follow [SECURITY.md](SECURITY.md).
 
-See the [visual guide and key-node settings cards](docs/workflow-visual-guide.md) for branch structure, verified settings, and the limits of what the screenshots show.
+## License
 
-## Versions and compatibility
-
-| Component | Version / interface | Evidence status |
-| --- | --- | --- |
-| Project package | `0.1.0-rc.1` | Proposed release candidate; no GitHub Release published |
-| Workflow export | 94 nodes, 110 connections, 37 Code nodes; no top-level schema version | Verified in sanitized JSON |
-| n8n | `2.39.6` | Observed in original environment; not a declared minimum |
-| n8n Code node / JavaScript | Code node `typeVersion: 2`; server JavaScript runtime version unknown | Verified node schema; runtime requires verification |
-| Wazuh Manager and API | `4.14.7` | Confirmed; no RC-build claim |
-| Wazuh Indexer / OpenSearch compatibility | `7.10.2` | Observed from Indexer `GET /`; not Wazuh product version |
-| DFIR-IRIS | `2.4.29` | Observed in installed UI; endpoint support is version-specific |
-| Google Sheets n8n node | `typeVersion: 4.5` | Verified in export; Google Sheets API/server version unknown |
-| Node.js for local validation | `22.23.3` | Observed on preparation host; n8n server Node.js version unknown |
-| Local preparation OS | macOS `27.0` | Observed on preparation host; server OS unknown |
-
-These are observations of one installation, **not** general compatibility guarantees. Verify your installed APIs and node versions before use.
-
-## Repository contents
-
-| Path | Purpose |
-| --- | --- |
-| [`workflows/vulnerability-management.template.json`](workflows/vulnerability-management.template.json) | Sanitized inactive-workflow template |
-| [`docs/architecture.md`](docs/architecture.md) | Actual data flow and design boundaries |
-| [`docs/workflow-visual-guide.md`](docs/workflow-visual-guide.md) | Workflow and node-setting diagrams, with evidence limits |
-| [`docs/configuration.md`](docs/configuration.md) | Credentials, Sheet setup, and import steps |
-| [`docs/google-sheets-schema.md`](docs/google-sheets-schema.md) | Exact empty-registry headers |
-| [`docs/testing.md`](docs/testing.md) | Isolated checks and canary gate |
-| [`SECURITY.md`](SECURITY.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md) | Safe reporting and contribution expectations |
-
-## Install and configure
-
-1. Create a **dedicated TEST spreadsheet** using [the exact headers](docs/google-sheets-schema.md) and dedicated TEST IRIS resources.
-2. Import the [workflow template](workflows/vulnerability-management.template.json) into a **new, inactive** n8n workflow. Do not enable its schedule.
-3. Replace `Config` placeholders, Google Sheets document IDs, and placeholder credential references. `0` numeric IRIS IDs are placeholders, not functional defaults.
-4. Review endpoints, tab mappings, pagination, and TLS settings against your installed services. Do not disable certificate verification broadly.
-5. Follow the [configuration guide](docs/configuration.md) and [isolated test plan](docs/testing.md) before production consideration.
-
-`.env.example` lists configuration categories only; the workflow does **not** read those variables automatically. Secrets belong in n8n credentials, never in workflow JSON or GitHub.
-
-## Security and release gates
-
-- Do not upload production exports, execution data, customer records, internal URLs/IPs, tokens, or Sheet IDs. See [security reporting](SECURITY.md).
-- n8n “Success” can hide a zero-item branch. Verify physical Sheet rows, IRIS objects, and the final node after each test.
-- A production canary needs an approved package scope, fresh durable-state snapshot, and a fail-closed guard **before** the package loop. Do not run the normal unbounded workflow as a canary.
-- **TLS review required:** the saved template has `allowUnauthorizedCerts: true` on 22 HTTP nodes. This bypasses certificate verification; review and correct trust settings in an isolated TEST clone before execution. This documentation PR does not change those nodes.
-- The source draft was inactive. This package has not passed an isolated import or bounded canary. **It is not stable or production validated.**
-
-## Troubleshooting
-
-| Symptom | First check |
-| --- | --- |
-| n8n reports “Success” but stops early | Branch item counts, empty Google Sheets reads, loop completion, and `All Packages Synced` |
-| IRIS request returns non-2xx or non-JSON | Installed endpoint, credential permissions, and response completeness; stop before writes |
-| Finding updates the wrong host | Physical `Finding_Ledger` rows and unique `finding_key`; do not rerun until reconciled |
-| Asset or IOC appears in the wrong case | Case-scoped ID lookup and registry state; stop on foreign-case association |
-
-## Contribute and report problems
-
-Use the [contribution guide](CONTRIBUTING.md) for PRs and [issue templates](.github/ISSUE_TEMPLATE) for non-sensitive reports. For vulnerabilities, follow [SECURITY.md](SECURITY.md); never post secrets or infrastructure details in public issues.
-
-## License and roadmap
-
-No license has been chosen yet; public visibility alone does not grant reuse rights. License selection, isolated TEST import, bounded production canary, and any stable release remain separate decisions. No release tag or stable GitHub Release is published.
+No license has been chosen yet, so the usual copyright rules apply: you can read the code here, but reuse needs my permission.

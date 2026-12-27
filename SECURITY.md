@@ -1,17 +1,18 @@
 # Security policy
 
-This repository publishes a sanitized release-candidate template, not a configured production workflow. No version is currently declared production-validated or supported for unattended production use.
+The files here are cleaned copies and templates, not a configured system. Nothing in this repository is supported for unattended production use.
 
-## Report a vulnerability
+## Report a problem
 
-If GitHub offers a private vulnerability-reporting option for this repository, use it. Otherwise open a **non-sensitive** issue asking the maintainer for a private reporting channel; do not include exploit details in that public issue. Coordinate disclosure before publishing details.
+If GitHub offers private vulnerability reporting for this repository, use it. Otherwise open an issue that only asks for a private channel, and leave the details out.
 
-Never put credentials, API keys, tokens, authorization headers, internal URLs, private IP addresses, customer information, production logs, Sheet IDs, or unredacted workflow exports in a report or PR. If accidental disclosure occurs, stop sharing the artifact and notify the maintainer privately so credential rotation and history remediation can be assessed. Do not assume deleting the latest file removes it from Git history.
+Never put credentials, tokens, internal addresses, client information, logs, Sheet IDs or raw workflow exports in an issue or a pull request. If you find any of these in this repository, please report it privately. Deleting a file does not remove it from the Git history.
 
-## Scope and expectations
+## Safe use
 
-- Keep production credentials in n8n's credential store, not node parameters, GitHub Actions, examples, or `.env.example`.
-- Verify all imported destinations against dedicated TEST resources before execution. An inactive import is the default.
-- The saved template has `allowUnauthorizedCerts: true` on 22 HTTP Request nodes. Review certificate trust and remove/narrow these exceptions in an isolated TEST clone before execution; the published visual-documentation changes do not alter workflow behavior.
-- Report incomplete Wazuh/IRIS responses and wrong-row Sheet writes as security-relevant correctness issues.
-- The repository does not operate a bug-bounty program or promise response times.
+- Keep credentials in environment variables or in the credential store of n8n, never in the code.
+- Keep TLS certificate checks on. **Exception to review:** the n8n template has `allowUnauthorizedCerts: true` on 22 HTTP Request nodes. Remove or narrow this in a test copy before you run it.
+- Run every script in its look-only mode first, on a test system.
+- Reports made by the KPI extractor hold client data. Do not commit them.
+
+There is no bug bounty and no promised response time.
